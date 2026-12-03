@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The King has returned</title>
+  <meta name="description" content="Only one man could string this bow. It sang like a swallow.">
+  <meta name="theme-color" content="#1a0518">
+  <link rel="canonical" href="https://rille111.github.io/odysseus/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="The King has returned">
+  <meta property="og:title" content="The King has returned">
+  <meta property="og:description" content="Only one man could string this bow. It sang like a swallow.">
+  <meta property="og:url" content="https://rille111.github.io/odysseus/">
+  <meta property="og:image" content="https://rille111.github.io/odysseus/poster.jpg">
+  <meta property="og:image:secure_url" content="https://rille111.github.io/odysseus/poster.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1920">
+  <meta property="og:image:alt" content="The King has returned">
+  <meta property="og:video" content="https://rille111.github.io/odysseus/odysseus.mp4">
+  <meta property="og:video:secure_url" content="https://rille111.github.io/odysseus/odysseus.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1080">
+  <meta property="og:video:height" content="1920">
+  <meta name="twitter:card" content="player">
+  <meta name="twitter:title" content="The King has returned">
+  <meta name="twitter:description" content="Only one man could string this bow. It sang like a swallow.">
+  <meta name="twitter:image" content="https://rille111.github.io/odysseus/poster.jpg">
+  <meta name="twitter:player" content="https://rille111.github.io/odysseus/">
+  <meta name="twitter:player:width" content="1080">
+  <meta name="twitter:player:height" content="1920">
+  <meta name="twitter:player:stream" content="https://rille111.github.io/odysseus/odysseus.mp4">
+  <meta name="twitter:player:stream:content_type" content="video/mp4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 20%, #5a1038 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 0%, #2a1860 0%, transparent 40%),
+        #12010f;
+      color: #f7e7b0;
+      font-family: Cinzel, Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100dvh * 9 / 16));
+      height: min(100dvh, calc(100vw * 16 / 9));
+      max-width: 1080px;
+      background: #000;
+      overflow: hidden;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .playgate {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(180deg, rgba(10,0,8,0.15), rgba(10,0,8,0.25)),
+        url("poster.jpg") center / cover no-repeat;
+      cursor: pointer;
+      border: 0;
+      color: #f7e7b0;
+      padding: 0;
+      font: inherit;
+    }
+    .playgate[hidden] { display: none; }
+    .playgate h1 {
+      font-family: "Cinzel Decorative", Cinzel, serif;
+      font-weight: 900;
+      font-size: clamp(1.15rem, 4.6vw, 2rem);
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin: 0 1.2rem 1.4rem;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.7);
+    }
+    .orb {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 231, 176, 0.7);
+      background: radial-gradient(circle at 35% 30%, #ffe9a8, #d4a84a 55%, #8a5a10);
+      box-shadow: 0 0 40px rgba(255, 120, 200, 0.35), 0 8px 24px rgba(0,0,0,0.45);
+      display: grid;
+      place-items: center;
+    }
+    .orb::after {
+      content: "";
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border-style: solid;
+      border-width: 14px 0 14px 24px;
+      border-color: transparent transparent transparent #1a0518;
+    }
+    .hint {
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" playsinline webkit-playsinline poster="poster.jpg" preload="metadata">
+      <source src="odysseus.mp4" type="video/mp4">
+    </video>
+    <audio id="a" preload="auto">
+      <source src="odysseus.wav" type="audio/wav">
+      <source src="odysseus.flac" type="audio/flac">
+    </audio>
+    <button class="playgate" id="gate" type="button" aria-label="Play">
+      <h1>The King has returned</h1>
+      <span class="orb" aria-hidden="true"></span>
+      <span class="hint">Play</span>
+    </button>
+  </div>
+  <script>
+    (function () {
+      var v = document.getElementById("v");
+      var a = document.getElementById("a");
+      var gate = document.getElementById("gate");
+      // Browsers do not reliably play PCM inside MP4, so the picture
+      // plays muted and the soundtrack is the lossless WAV (FLAC fallback).
+      v.muted = true;
+      function sync() {
+        if (Math.abs(a.currentTime - v.currentTime) > 0.12) {
+          a.currentTime = v.currentTime;
+        }
+      }
+      function start() {
+        gate.hidden = true;
+        a.currentTime = v.currentTime;
+        var p1 = v.play();
+        var p2 = a.play();
+        Promise.resolve(p1).catch(function () {});
+        Promise.resolve(p2).catch(function () {});
+      }
+      gate.addEventListener("click", start);
+      v.addEventListener("play", function () {
+        gate.hidden = true;
+        a.play().catch(function () {});
+      });
+      v.addEventListener("pause", function () { a.pause(); });
+      v.addEventListener("seeking", function () { a.currentTime = v.currentTime; });
+      v.addEventListener("seeked", function () { a.currentTime = v.currentTime; });
+      v.addEventListener("timeupdate", sync);
+      v.addEventListener("ended", function () {
+        a.pause();
+        a.currentTime = 0;
+        v.currentTime = 0;
+        gate.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
