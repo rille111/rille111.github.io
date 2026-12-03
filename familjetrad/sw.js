@@ -1,10 +1,6 @@
-// Network first, falls back to cache so the app also opens offline.
-const C = 'slakttrad-v1';
-self.addEventListener('install', e => { self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => {
-    const copy = r.clone(); caches.open(C).then(c => c.put(e.request, copy)); return r;
-  }).catch(() => caches.match(e.request)));
+// Retired: an earlier build registered a service worker here. This one removes itself and its cache.
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
+    .then(function () { return self.registration.unregister(); }));
 });

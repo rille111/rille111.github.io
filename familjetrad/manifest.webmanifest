@@ -1,10 +1,15 @@
 {
-  "name": "Släktträd · Family Tree",
-  "short_name": "Släktträd",
+  "name": "Släktriket / Kin Kingdom",
+  "short_name": "Släktriket",
+  "description": "Bygg din släkt som ett rike. Build your family as a kingdom.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#12171f",
-  "theme_color": "#12171f",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "background_color": "#2f5d3a",
+  "theme_color": "#2f5d3a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }
